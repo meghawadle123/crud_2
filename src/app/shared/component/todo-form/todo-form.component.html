@@ -1,0 +1,33 @@
+<mat-card>
+    <form #todoForm="ngForm" (ngSubmit)="OntodoAdd()">
+        <div class="form-group">
+        <label for="todoItem">todoItem</label>
+        <input 
+        required
+        minlength="6"
+        #todoItem="ngModel"
+        name="todoItem"
+        ngModel
+        type="text" class="form-control">
+
+        <strong *ngIf="todoItem.touched && todoItem.hasError('required')">
+            <p class="text-danger">This field is required</p>
+        </strong>
+
+        <strong *ngIf="todoItem.dirty && todoItem.hasError('minlength')">
+            <p class="text-danger">This field is required</p>
+        </strong>
+
+        </div>
+
+        <button 
+        *ngIf="!isInEditMode"
+        [disabled]="todoForm.invalid"
+        mat-raised-button color="primary">Add Button</button>
+
+        <button 
+        (click)="OnUpdate()"
+        *ngIf="isInEditMode"
+        mat-raised-button color="primary">Update Button</button>
+    </form>
+</mat-card>
