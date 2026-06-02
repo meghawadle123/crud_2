@@ -1,0 +1,66 @@
+<form  #prodForm="ngForm" (ngSubmit)="onProductAdd()">
+    <div class="form-group">
+        <label for="productname">productname*</label>
+        <input 
+        required
+        ngModel
+        #productname="ngModel"
+        name="productname"
+        type="text" class="form-control">
+
+        <strong *ngIf="productname.touched && productname.hasError('required')">
+            <p>this is required field</p>
+        </strong>
+    </div>
+
+    <div class="form-group">
+        <label for="brand">brand*</label>
+        <input 
+        required
+        ngModel
+        #brand="ngModel"
+        name="brand"
+        type="text" class="form-control">
+
+        <strong *ngIf="brand.touched && brand.hasError('required')">
+            <p>this is required field</p>
+        </strong>
+    </div>
+
+    <div class="form-group">
+        <label for="price">price*</label>
+        <input 
+        required
+        ngModel
+        #price="ngModel"
+        name="price"
+        type="text" class="form-control">
+
+        <strong *ngIf="price.touched && price.hasError('required')">
+            <p>this is required field</p>
+        </strong>
+    </div>
+
+    <div class="form-group">
+        <label for="imageurl">imageurl*</label>
+        <input 
+        required
+        ngModel
+        #imageurl="ngModel"
+        name="imageurl"
+        type="text" class="form-control">
+
+        <strong *ngIf="imageurl.touched && imageurl.hasError('required')">
+            <p>this is required field</p>
+        </strong>
+    </div>
+
+    <button 
+    *ngIf="!IsInEditMode"
+    [disabled]="prodForm.invalid"
+    mat-raised-button color="primary">Add button</button>
+    <button 
+    (click)="OnUpdate()"
+    *ngIf="IsInEditMode"
+    mat-raised-button color="primary" type="button">Update button</button>
+</form>
