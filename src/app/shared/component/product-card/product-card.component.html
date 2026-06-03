@@ -1,28 +1,29 @@
-<div class="container" *ngIf="prodArr.length>0;else noproduct">
+<div class="container" *ngIf="productArr.length>0;else Noproduct">
     <div class="row">
-        <div class="col-md-4 mb-4" *ngFor="let prod of prodArr;trackBy:trackbyFun">
+        <div class="col-md-4 mb-4" *ngFor="let Product of productArr">
             <mat-card>
                 <mat-card-header>
                     <mat-card-title>
-                        {{prod.productname}}
+                        {{Product.productName}}
                     </mat-card-title>
                 </mat-card-header>
-             
-                <img [src]="prod.imageurl" [alt]="prod.imageurl" style="width: 100%; height: 350px; object-fit: cover;">
+
+
+                <img [src]="Product.imageUrl" [alt]="Product.imageUrl" style="width: 100%;height: 350px;object-fit: cover;">
                 <mat-card-content>
-                    <p>brand :{{prod.brand}}</p>
-                    <p>price :{{prod.price}}</p>
+                    <p>price:{{Product.price}}</p>
+                    <p>brand:{{Product.brand}}</p>
                 </mat-card-content>
 
                 <mat-card-actions class="d-flex justify-content-between">
-                    <button 
-                    (click)="onEdit(prod)"
+                    <button
+                    (click)="OnEdit(Product)"
                     mat-mini-fab color="primary">
                         <mat-icon>edit</mat-icon>
                     </button>
 
                     <button 
-                    (click)="onRemove(prod.productid)"
+                    (click)="onRemove(Product.productId)"
                     mat-mini-fab color="warn">
                         <mat-icon>delete</mat-icon>
                     </button>
@@ -31,6 +32,7 @@
         </div>
     </div>
 </div>
-<ng-template #noproduct>
-    <p class="alert alert-danger">No product Availbale</p>
+
+<ng-template #Noproduct>
+    <p>No product is Availbale</p>
 </ng-template>

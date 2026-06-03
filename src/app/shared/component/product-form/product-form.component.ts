@@ -1,8 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Iproduct } from '../../models/product';
 import { NgForm } from '@angular/forms';
+import { Iproduct } from '../../models/product';
 import { ProductService } from '../../service/product.service';
 import { SnackBarService } from '../../service/snack-bar.service';
+
 
 @Component({
   selector: 'app-product-form',
@@ -10,57 +11,62 @@ import { SnackBarService } from '../../service/snack-bar.service';
   styleUrls: ['./product-form.component.scss']
 })
 export class ProductFormComponent implements OnInit {
-IsInEditMode:boolean=false;
+isInEditMode:boolean=false;
 
 EditObj!:Iproduct
-@ViewChild('prodForm')prodForm!:NgForm
+@ViewChild('productForm')productForm!:NgForm
   constructor(private _productService:ProductService,
-    private _matsncakbar:SnackBarService
+    private _matsnackbar:SnackBarService
   ) { }
 
   ngOnInit(): void {
-   this.onEdit()
+    this.onedit();
   }
 
-  onProductAdd(){
-    let newobj:Iproduct={
-      ...this.prodForm.value,
-      productid:Date.now().toString()
+  onAddproduct(){
+    if(this.productForm.valid){
+    let newObj:Iproduct={
+      ...this.productForm.value,
+      productId:Date.now().toString()
     }
-    this.prodForm.reset();
-    this._productService.createProd(newobj).subscribe({
+    this.productForm.reset();
+    this._productService.createProduct(newObj).subscribe({
       next:data=>{
-        this._matsncakbar.OpenSnackbar(data.msg)
+        this._matsnackbar.OpenSnackbar(data.msg)
       },
       error:err=>{
-        this._matsncakbar.OpenSnackbar(err.msg)
+        this._matsnackbar.OpenSnackbar(err.msg)
       }
     })
   }
+  }
 
-  onEdit(){
-    this._productService.EditSubObj$.subscribe({
+  onedit(){
+     this._productService.editSubObj$.subscribe({
       next:data=>{
-        this.IsInEditMode=true;
         this.EditObj=data;
-        this.prodForm.form.patchValue(this.EditObj);
+        this.isInEditMode=true;
+        this.productForm.form.patchValue(this.EditObj)
       }
-    })
+     })
   }
 
-  OnUpdate(){
-    if(this.prodForm.valid){
-    let Updated_obj:Iproduct={
-      ...this.prodForm.value,
-      productid:this.EditObj.productid
+  onUpdate(){
+    if(this.productForm.valid){
+    let updated_onj:Iproduct={
+      ...this.productForm.value,
+      productId:this.EditObj.productId
     }
-    this.IsInEditMode=false;
-    this.prodForm.reset();
-    this._productService.onupdate(Updated_obj).subscribe({
+    this.isInEditMode=false;
+    this.productForm.reset();
+    this._productService.onupdate(updated_onj).subscribe({
       next:data=>{
-        this._matsncakbar.OpenSnackbar(data.msg)
+        this._matsnackbar.OpenSnackbar(data.msg);
+      },
+      error:err=>{
+        this._matsnackbar.OpenSnackbar(err.msg);
       }
     })
   }
-}
+  }
 }

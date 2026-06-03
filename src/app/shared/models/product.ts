@@ -1,13 +1,12 @@
-
 export interface Iproduct{
-    productname: string;
+    productId: string;
+    productName: string;
     brand: string;
-    price: string;
-    imageurl: string;
-    productid: string;
+    price: number;
+    imageUrl: string;
 }
 
-export interface Iresprod{
+export interface IresProduct{
     msg:string;
     data:Iproduct;
 }

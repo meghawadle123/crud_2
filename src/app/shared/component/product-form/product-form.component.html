@@ -1,15 +1,17 @@
-<form  #prodForm="ngForm" (ngSubmit)="onProductAdd()">
+<form #productForm="ngForm" (ngSubmit)="onAddproduct()">
     <div class="form-group">
-        <label for="productname">productname*</label>
+        <label for="productName">productName</label>
         <input 
         required
         ngModel
-        #productname="ngModel"
-        name="productname"
+        #productName="ngModel"
+        name="productName"
         type="text" class="form-control">
 
-        <strong *ngIf="productname.touched && productname.hasError('required')">
-            <p>this is required field</p>
+        <strong *ngIf="productName.touched && productName.hasError('required')">
+            <p class="text-danger">
+                this Field is required
+            </p>
         </strong>
     </div>
 
@@ -23,7 +25,9 @@
         type="text" class="form-control">
 
         <strong *ngIf="brand.touched && brand.hasError('required')">
-            <p>this is required field</p>
+            <p class="text-danger">
+                this Field is required
+            </p>
         </strong>
     </div>
 
@@ -37,30 +41,34 @@
         type="text" class="form-control">
 
         <strong *ngIf="price.touched && price.hasError('required')">
-            <p>this is required field</p>
+            <p class="text-danger">
+                this Field is required
+            </p>
         </strong>
     </div>
 
     <div class="form-group">
-        <label for="imageurl">imageurl*</label>
+        <label for="imageUrl">imageUrl*</label>
         <input 
         required
         ngModel
-        #imageurl="ngModel"
-        name="imageurl"
+        #imageUrl="ngModel"
+        name="imageUrl"
         type="text" class="form-control">
 
-        <strong *ngIf="imageurl.touched && imageurl.hasError('required')">
-            <p>this is required field</p>
+        <strong *ngIf="imageUrl.touched && imageUrl.hasError('required')">
+            <p class="text-danger">
+                this Field is required
+            </p>
         </strong>
     </div>
 
     <button 
-    *ngIf="!IsInEditMode"
-    [disabled]="prodForm.invalid"
+    *ngIf="!isInEditMode"
+    [disabled]="productForm.invalid"
     mat-raised-button color="primary">Add button</button>
     <button 
-    (click)="OnUpdate()"
-    *ngIf="IsInEditMode"
+    *ngIf="isInEditMode"
+    (click)="onUpdate()"
     mat-raised-button color="primary" type="button">Update button</button>
 </form>

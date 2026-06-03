@@ -1,85 +1,82 @@
 import { Injectable } from '@angular/core';
-import { Iproduct, Iresprod } from '../models/product';
+import { Iproduct, IresProduct } from '../models/product';
 import { Observable, of, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-
-  
-
- productsData:Array<Iproduct> = [
+productsArr:Array<Iproduct>= [
   {
-    productname: "Apple",
-    brand: "Fresh Farm",
-    price: "120",
-    imageurl: "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce",
-    productid: "F101"
+    productId: "P101",
+    productName: "Samsung Galaxy S24",
+    brand: "Samsung",
+    price: 74999,
+    imageUrl: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
   },
   {
-    productname: "Orange",
-    brand: "Citrus Farm",
-    price: "90",
-    imageurl: "https://images.unsplash.com/photo-1580052614034-c55d20bfee3b",
-    productid: "F103"
+    productId: "P102",
+    productName: "iPhone 15",
+    brand: "Apple",
+    price: 79999,
+    imageUrl: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab"
   },
   {
-    productname: "Mango",
-    brand: "Alphonso Farm",
-    price: "150",
-    imageurl: "https://images.unsplash.com/photo-1553279768-865429fa0078",
-    productid: "F104"
+    productId: "P103",
+    productName: "OnePlus 12",
+    brand: "OnePlus",
+    price: 64999,
+    imageUrl: "https://images.unsplash.com/photo-1580910051074-3eb694886505"
   },
   {
-    productname: "Strawberry",
-    brand: "Berry Fresh",
-    price: "180",
-    imageurl: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6",
-    productid: "F105"
+    productId: "P104",
+    productName: "Dell Inspiron 15",
+    brand: "Dell",
+    price: 55999,
+    imageUrl: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853"
   },
   {
-    productname: "Pineapple",
-    brand: "Tropical Fruits",
-    price: "110",
-    imageurl: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba",
-    productid: "F106"
+    productId: "P105",
+    productName: "Sony WH-1000XM5",
+    brand: "Sony",
+    price: 29999,
+    imageUrl: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
   }
 ];
 
-EditSubObj$:Subject<Iproduct>=new Subject();
+editSubObj$:Subject<Iproduct>=new Subject();
   constructor() { }
 
-  FetchAllProd():Observable<Array<Iproduct>>{
-    return of(this.productsData)
-  }
+  fetchAllproduct():Observable<Iproduct[]>{
+   return of(this.productsArr)
+}
 
-  createProd(product:Iproduct):Observable<Iresprod>{
-    this.productsData.push(product);
-    let res={
-      msg:'the product is Added Succesfully',
-      data:product
-    }
-    return of(res)
+createProduct(product:Iproduct):Observable<IresProduct>{
+  this.productsArr.push(product);
+  let res={
+    msg:'the product is Added Succesfully',
+    data:product
   }
+  return of(res)
+}
 
-  onRemove(id:string):Observable<Iresprod>{
-    let getindex=this.productsData.findIndex(t=>t.productid===id);
-    let removedItem=this.productsData.splice(getindex,1);
-    let res={
-      msg:'The product is removed Succesfully',
-      data:removedItem[0]
-    }
-    return of(res)
+onremove(id:string):Observable<IresProduct>{
+  let getindex=this.productsArr.findIndex(t=>t.productId===id);
+ let removedItem= this.productsArr.splice(getindex,1);
+  let res={
+    msg:'The product is removed succesfully',
+    data:removedItem[0]
   }
+  return of(res)
+}
 
-  onupdate(product:Iproduct):Observable<Iresprod>{
-    let getindex=this.productsData.findIndex(t=>t.productid===product.productid);
-    this.productsData[getindex]=product;
-    let res={
-      msg:'The product is Updated Succesfully !!!',
-      data:product
-    }
-    return of(res)
+onupdate(product:Iproduct):Observable<IresProduct>{
+  let getindex=this.productsArr.findIndex(t=>t.productId===product.productId);
+  this.productsArr[getindex]=product;
+  let res={
+    msg:'the product is Updated successfully',
+    data:product
   }
+  return of(res)
+}
 }
